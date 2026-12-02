@@ -8,7 +8,7 @@ services:
 
   transformation:
     build:
-      context: ./financical_analytics
+      context: ./financial_analytics
       dockerfile: dockerfile
     container_name: etl-transformation
 
