@@ -2,9 +2,24 @@ name: Docker Image CI
 
 on:
   push:
-    branches: [ $default-branch ]
+    branches: [ upgrade ]
   pull_request:
-    branches: [ $default-branch ]
+    branches: [ upgrade ]
+ 
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Deployment environment"
+        required: true
+        default: "production"
+        type: string
+
+      debug_mode:
+        description: "Enable debug mode"
+        required: false
+        default: false
+        type: boolean
+
 
 jobs:
 
